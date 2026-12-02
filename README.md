@@ -1,6 +1,6 @@
 # Orbit Planning System
 
-一个基于 Spring Boot 4 + 原生 ES Module / Vite 的遥感卫星任务规划平台，提供卫星跟踪、条带生成、覆盖仿真、任务规划、资源管理、系统管理六个模块。由旧系统 `sjzx_vgs`（JFinal + Servlet）迁移而来，轨道计算已从 Node.js 服务合并为纯 Java 实现。
+一个基于 Spring Boot 4 + 原生 ES Module / Vite 的遥感卫星任务规划平台，提供卫星跟踪、条带生成、覆盖仿真、任务规划、资源管理、系统管理六个模块。
 
 > **授权提示**：本项目为**非商用**授权，禁止用于任何商业用途。详见 [LICENSE](LICENSE)。
 
@@ -10,7 +10,7 @@
 |---|---|
 | 后端 | Spring Boot 4.2.0 / JDK 21 / MyBatis-Plus / Spring Security + JWT |
 | 数据库 | PostgreSQL（含 PostGIS 几何字段） |
-| 轨道计算 | 自研 SGP4（Satrec）、JTS 几何分析，纯 Java 无 Node 运行时依赖 |
+| 轨道计算 | 自研 SGP4（Satrec）、JTS 几何分析 |
 | 前端 | 原生 ES Module + Vite 8，`vite-plugin-singlefile` 产出单文件 `index.html` |
 | 地图 | Cesium / CEZML 实体组，本地静态资源 |
 
@@ -19,7 +19,7 @@
 - JDK 21（Boot 4 要求 Java 17+）
 - Maven 3.6.3+（Boot 4 的 `maven-resources-plugin` 要求）
 - Node.js 18+（前端构建）
-- PostgreSQL，数据库名 `vgs_dz`，表结构沿用旧系统
+- PostgreSQL，数据库
 
 ## 快速开始
 
@@ -51,7 +51,7 @@ npm run build
 所有配置集中在 `src/main/resources/application.yml`：
 
 - `server.port`：后端端口，默认 8081
-- `spring.datasource`：PostgreSQL 连接，默认 `127.0.0.1:5432/vgs_dz`
+- `spring.datasource`：PostgreSQL 连接`
 - `auth.mode`：`local`（本地 `sys_user` 登录）/ `sso`（统一认证扩展点）
 - `auth.jwt.secret` / `expire-minutes`：JWT 签名密钥与有效期（默认 12 小时），**生产必须替换**
 - `crypto.enabled` / `crypto.provider` / `crypto.local.key`：字段级 SM4 加解密，密钥**生产必须从环境变量注入**
@@ -123,15 +123,3 @@ npm run test:ui    # 浏览器冒烟 + 菜单权限（需后端与前端页面�
 2. 在 IDE 内置终端直接执行 `npm run dev` / `npm run build`，不点脚本旁的绿色三角；
 3. 自定义运行配置：`Run → Edit Configurations → + → Shell Script`，命令填 `npm run dev`，
    工作目录设为 `web/`。
-
-## 设计文档
-
-- `docs/authentication-design.md`：认证与统一认证扩展
-- `docs/encryption-design.md`：字段级加密与密评
-- `docs/node-migration-design.md`：Node.js 算法服务迁移与对拍记录
-- `docs/frontend-architecture.md`：前端六模块交互设计
-- `docs/external-interfaces.md`：保留给数据中台的外部接口清单
-
-## 第三方组件
-
-Cesium、地球贴图等静态资源的版权归各自作者所有，仅随本项目提供运行所需副本，其使用遵循各自原始许可；本项目授权不覆盖上述第三方资源。
