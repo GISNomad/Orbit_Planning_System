@@ -16,8 +16,8 @@ public class HealthController {
     public Map<String, Object> health() {
         Map<String, Object> result = new LinkedHashMap<>();
         result.put("status", "UP");
-        result.put("app", "vgs-boot");
-        result.put("purpose", "sjzx_vgs 迁移底座");
+        result.put("app", "orbit-planning-system");
+        result.put("purpose", "遥感卫星任务规划平台");
         return result;
     }
 }

@@ -1,8 +1,8 @@
 {
-  "name": "vgs-web",
+  "name": "orbit-planning-system-web",
   "version": "1.0.0",
   "private": true,
-  "description": "VGS 遥感数据处理平台前端（原生 ES Module + Vite）",
+  "description": "Orbit Planning System 前端（原生 ES Module + Vite）",
   "scripts": {
     "dev": "vite --host 127.0.0.1 --port 5173",
     "build": "vite build && node scripts/build/postbuild.js",

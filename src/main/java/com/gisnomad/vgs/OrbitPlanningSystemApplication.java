@@ -6,8 +6,8 @@ import org.springframework.scheduling.annotation.EnableScheduling;
 
 @SpringBootApplication
 @EnableScheduling
-public class VgsBootApplication {
+public class OrbitPlanningSystemApplication {
     public static void main(String[] args) {
-        SpringApplication.run(VgsBootApplication.class, args);
+        SpringApplication.run(OrbitPlanningSystemApplication.class, args);
     }
 }

@@ -19,9 +19,9 @@ public class AuthProperties {
     private Sso sso = new Sso();
 
     public static class Jwt {
-        private String secret = "vgs-boot-local-jwt-secret-change-me-in-production-32bytes";
+        private String secret = "orbit-planning-system-local-jwt-secret-change-me-in-production-32bytes";
         private int expireMinutes = 720;
-        private String issuer = "vgs-boot";
+        private String issuer = "orbit-planning-system";
 
         public String getSecret() { return secret; }
         public void setSecret(String secret) { this.secret = secret; }

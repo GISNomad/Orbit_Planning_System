@@ -1,6 +1,6 @@
-# VGS 遥感数据处理平台
+# Orbit Planning System
 
-一个基于 Spring Boot 4 + 原生 ES Module / Vite 的遥感卫星任务平台，提供卫星跟踪、条带生成、覆盖仿真、任务规划、资源管理、系统管理六个模块。由旧系统 `sjzx_vgs`（JFinal + Servlet）迁移而来，轨道计算已从 Node.js 服务合并为纯 Java 实现。
+一个基于 Spring Boot 4 + 原生 ES Module / Vite 的遥感卫星任务规划平台，提供卫星跟踪、条带生成、覆盖仿真、任务规划、资源管理、系统管理六个模块。由旧系统 `sjzx_vgs`（JFinal + Servlet）迁移而来，轨道计算已从 Node.js 服务合并为纯 Java 实现。
 
 > **授权提示**：本项目为**非商用**授权，禁止用于任何商业用途。详见 [LICENSE](LICENSE)。
 
@@ -26,7 +26,7 @@
 ```bash
 # 1. 后端：构建并启动（默认 127.0.0.1:8081）
 mvn -DskipTests package
-java -jar target/vgs-boot-0.0.1-SNAPSHOT.jar
+java -jar target/orbit-planning-system-0.0.1-SNAPSHOT.jar
 
 # 2. 前端：安装依赖并构建（产物写回 web/index.html）
 cd web
@@ -60,9 +60,10 @@ npm run build
 ## 目录结构
 
 ```
-vgs-boot/
+Orbit_Planning_System/
 ├── pom.xml                          依赖清单
 ├── src/main/java/com/gisnomad/vgs/
+│   ├── OrbitPlanningSystemApplication.java  启动类
 │   ├── auth/                        认证：策略、JWT、实时权限、Controller
 │   ├── crypto/                      字段级 SM4 加解密、加密机适配
 │   ├── orbital/                     轨道计算：SGP4、坐标变换、条带与覆盖分析

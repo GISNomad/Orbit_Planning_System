@@ -3,7 +3,7 @@ server:
 
 spring:
   application:
-    name: vgs-boot
+    name: orbit-planning-system
   datasource:
     url: jdbc:postgresql://127.0.0.1:5432/vgs_dz
     username: postgres
@@ -21,14 +21,14 @@ auth:
   mode: local
   # 本地签发的 JWT，供后续大系统验证或本系统无状态鉴权
   jwt:
-    secret: vgs-boot-local-jwt-secret-change-me-in-production-32bytes
+    secret: orbit-planning-system-local-jwt-secret-change-me-in-production-32bytes
     expire-minutes: 720
-    issuer: vgs-boot
+    issuer: orbit-planning-system
   # sso 模式预留：大系统统一认证地址（mode=sso 时生效）
   sso:
     login-url: http://127.0.0.1:9000/auth/login
     verify-url: http://127.0.0.1:9000/auth/verify
-    client-id: vgs-boot
+    client-id: orbit-planning-system
     client-secret: change-me
     connect-timeout-ms: 3000
     read-timeout-ms: 5000
@@ -54,7 +54,7 @@ crypto:
     url: http://127.0.0.1:9001/crypto
     encrypt-path: /encrypt
     decrypt-path: /decrypt
-    app-id: vgs-boot
+    app-id: orbit-planning-system
     app-key: change-me
     connect-timeout-ms: 3000
     read-timeout-ms: 5000

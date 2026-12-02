@@ -12,10 +12,10 @@
     </parent>
 
     <groupId>com.gisnomad</groupId>
-    <artifactId>vgs-boot</artifactId>
+    <artifactId>orbit-planning-system</artifactId>
     <version>0.0.1-SNAPSHOT</version>
-    <name>vgs-boot</name>
-    <description>sjzx_vgs 迁移底座 - Spring Boot 4.2 / JDK 21</description>
+    <name>orbit-planning-system</name>
+    <description>Orbit Planning System - 遥感卫星任务规划平台（Spring Boot 4.2 / JDK 21）</description>
 
     <properties>
         <java.version>21</java.version>
