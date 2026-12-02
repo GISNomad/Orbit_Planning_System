@@ -1,0 +1,34 @@
+/* ============ 登录页 ============ */
+#loginView{position:absolute;inset:0;display:block;z-index:10;transition:opacity .5s}
+#loginView.hide{opacity:0;pointer-events:none}
+.world{position:absolute;inset:0;overflow:hidden;background:radial-gradient(ellipse at 70% 50%,#0d2847 0%,#050b18 70%)}
+.world-bg{position:absolute;inset:0;background-image:url(__IMG_BG__);background-position:center;background-size:cover;opacity:.28;background-color:#050b18}
+.world-globe{position:absolute;left:66%;top:50%;width:0;height:0}
+.world-globe-pole{position:absolute;width:530px;height:530px;left:-265px;top:-265px;border-radius:50%;background:#0a1c30;box-shadow:0 0 120px #00d4ff22 inset}
+.world-globe-doms-container{position:absolute;left:66%;top:50%;width:0;height:0}
+.world-globe-halo{position:absolute;left:66%;top:50%;width:730px;height:715px;margin-left:-368px;margin-top:-350px;background-image:url(__IMG_HALO__);opacity:.55}
+.scanline{position:absolute;inset:0;pointer-events:none;background:repeating-linear-gradient(0deg,transparent 0,transparent 3px,#00d4ff05 3px,#00d4ff05 4px)}
+.login-wrap{position:absolute;left:9%;top:50%;transform:translateY(-50%);width:400px;z-index:5}
+.brand{display:flex;align-items:center;gap:14px;margin-bottom:8px}
+.brand .mark{width:44px;height:44px;border:2px solid var(--cyan);border-radius:8px;display:flex;align-items:center;justify-content:center;box-shadow:0 0 20px #00d4ff55,inset 0 0 16px #00d4ff22;transform:rotate(45deg)}
+.brand .mark i{width:16px;height:16px;border:2px solid var(--cyan);border-radius:50%;display:block}
+.brand h1{font-size:23px;font-weight:700;letter-spacing:2px;line-height:1.25}
+.brand h1 span{color:var(--cyan)}
+.brand .en{font-size:11px;color:var(--sub);letter-spacing:3px;margin-top:3px}
+/* 注意：这里刻意不用 backdrop-filter。卡片底下是每帧都在动的旋转地球，
+   毛玻璃需要每帧重新采样+模糊背景，低端显卡上会直接掉到个位数帧率。
+   改用高不透明度渐变达到同样的层次感，代价为零。 */
+.login-card{margin-top:26px;background:linear-gradient(160deg,rgba(13,30,53,.945),rgba(7,17,33,.925));border:1px solid #1b4a6e;border-radius:12px;padding:30px 28px;box-shadow:0 18px 44px #000a,0 0 34px #00d4ff14,inset 0 1px #ffffff10}
+.login-card h2{font-size:16px;color:var(--cyan);letter-spacing:1px;margin-bottom:22px;display:flex;align-items:center;gap:8px}
+.login-card h2::before{content:'';width:3px;height:16px;background:var(--cyan);box-shadow:0 0 8px var(--cyan)}
+.fld{margin-bottom:16px}
+.fld label{display:block;font-size:12px;color:var(--sub);margin-bottom:7px;letter-spacing:1px}
+.fld input{width:100%;padding:12px 14px;background:#061225;border:1px solid #22456b;border-radius:7px;color:var(--txt);font-size:14px;outline:none;transition:.2s}
+.fld input:focus{border-color:var(--cyan);box-shadow:0 0 0 3px #00d4ff18}
+.fld input::placeholder{color:#45607f}
+.btn-login{width:100%;padding:13px;margin-top:6px;border:none;border-radius:7px;background:linear-gradient(90deg,#0066ff,#00d4ff);color:#fff;font-size:15px;font-weight:700;letter-spacing:3px;cursor:pointer;box-shadow:0 8px 24px #0066ff55;transition:.2s}
+.btn-login:hover{filter:brightness(1.15);box-shadow:0 8px 32px #00d4ff88}
+.btn-login:disabled{opacity:.6;cursor:wait}
+.login-foot{display:flex;justify-content:space-between;font-size:11px;color:var(--dim);margin-top:16px}
+.login-err{color:var(--red);font-size:12px;min-height:16px;margin-top:10px}
+.login-hint{position:absolute;right:20px;bottom:16px;font-size:11px;color:#3d5a7a;z-index:5}

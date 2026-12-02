@@ -1,0 +1,102 @@
+/* ================= 卫星跟踪复刻 ================= */
+.track-head{display:flex;align-items:center;gap:8px;margin-bottom:8px}
+.track-head .t{font-size:12px;color:var(--cyan);font-weight:600}
+.track-head .sp{flex:1}
+.track-tools{display:flex;flex-wrap:wrap;gap:5px;margin-bottom:9px}
+.track-tools button{font-size:11px;padding:5px 9px;border:1px solid #24507a;background:#0c2440;color:var(--sub);border-radius:5px;cursor:pointer}
+.track-tools button:hover{color:#fff;border-color:var(--cyan)}
+.track-tools button.on{background:#0d3a52;color:var(--cyan);border-color:var(--cyan)}
+.track-clock{font-size:16px;color:var(--cyan);font-variant-numeric:tabular-nums;letter-spacing:.5px;margin:2px 0 8px}
+.speed-row{display:flex;align-items:center;gap:4px;margin-bottom:9px;flex-wrap:wrap}
+.speed-row .sp{width:30px;height:22px;border:1px solid #24507a;background:#0c2440;color:var(--sub);border-radius:4px;font-size:10px;cursor:pointer}
+.speed-row .sp.on{background:#0d3a52;color:var(--cyan);border-color:var(--cyan)}
+.sat-table{font-size:11px}
+.sat-table th{padding:5px 4px;font-size:10px;white-space:nowrap}
+.sat-table td{padding:5px 4px;white-space:nowrap}
+.sat-table input[type=checkbox]{accent-color:#00d4ff;cursor:pointer}
+.sat-table select{background:#061225;border:1px solid #22456b;color:var(--txt);border-radius:4px;font-size:10px;padding:2px 3px;max-width:82px}
+.sat-table tr.sel td{background:#0d3a52}
+.sat-table tr.focus td{background:#0f3f5c;box-shadow:inset 0 0 0 1px #1d6b92}
+.sat-table td.nm{cursor:pointer;color:var(--txt)}
+.sat-table td.nm:hover{color:var(--cyan)}
+.sat-table .detail{cursor:pointer;color:var(--cyan);font-size:13px}
+.filter-line{display:flex;gap:6px;align-items:center;margin-bottom:7px;flex-wrap:wrap}
+.filter-line label{font-size:10px;color:var(--sub);white-space:nowrap}
+.filter-line select,.filter-line input{background:#061225;border:1px solid #22456b;color:var(--txt);border-radius:4px;font-size:11px;padding:4px 6px;max-width:110px}
+.pass-list{max-height:210px;overflow-y:auto;font-size:11px}
+.pass-item{padding:7px 9px;border:1px solid #173857;border-radius:6px;margin-bottom:6px;background:#08182c;cursor:pointer}
+.pass-item:hover{border-color:var(--cyan);background:#0c2440}
+.pass-item .r1{display:flex;justify-content:space-between;color:var(--txt);font-weight:600;margin-bottom:4px}
+.pass-item .r1 .el{color:var(--green);font-size:10px}
+.pass-item .r2{color:var(--dim);font-size:10px;display:flex;justify-content:space-between}
+.pass-item .r2 b{color:var(--cyan);font-weight:500}
+.pass-item.soon{border-left:3px solid #ffb020}
+.pass-item.flying{border-left:3px solid var(--green)}
+.hawk-wrap{position:absolute;left:14px;bottom:96px;width:322px;height:196px;z-index:5;background:linear-gradient(180deg,#07182b,#04101e);border:1px solid #1b4566;border-radius:10px;overflow:hidden;display:none;box-shadow:0 12px 30px #0008,inset 0 1px 0 #8cc4fb12}
+.hawk-wrap.show{display:block}
+.hawk-wrap .hk-title{position:absolute;top:0;left:0;right:0;height:24px;background:#081c31cc;border-bottom:1px solid #12324c;font-size:10px;letter-spacing:.06em;color:var(--cyan);display:flex;align-items:center;padding:0 9px;z-index:2;gap:6px}
+.hawk-wrap .hk-title .sp{flex:1}
+.hawk-wrap .hk-title button{background:none;border:none;color:#5d86a8;cursor:pointer;font-size:14px;line-height:1;transition:.14s}
+.hawk-wrap .hk-title button:hover{color:var(--red)}
+.hawk-wrap canvas{position:absolute;top:24px;left:0;width:100%;height:calc(100% - 24px);cursor:crosshair}
+.sat-modal{position:fixed;inset:0;background:#020912cc;display:none;align-items:center;justify-content:center;z-index:60}
+.sat-modal.show{display:flex}
+.sat-modal-card{width:470px;max-height:76vh;overflow:auto;background:#08182c;border:1px solid #22456b;border-radius:10px;box-shadow:0 18px 48px #000a}
+.sat-modal-head{display:flex;align-items:center;gap:8px;padding:11px 14px;border-bottom:1px solid #173857;font-size:13px;color:var(--cyan);font-weight:600}
+.sat-modal-head .sp{flex:1}
+.sat-modal-head button{background:none;border:none;color:var(--sub);font-size:18px;line-height:1;cursor:pointer}
+.sat-modal-body{padding:12px 14px;font-size:12px;color:var(--txt)}
+.sat-modal-body table{width:100%;border-collapse:collapse}
+.sat-modal-body td{padding:5px 4px;border-bottom:1px dashed #14293f;vertical-align:top}
+.sat-modal-body td:first-child{color:var(--sub);width:96px;white-space:nowrap}
+.sat-modal-body .tle{margin-top:10px;padding:8px;background:#04101e;border:1px solid #14293f;border-radius:6px;font-family:Consolas,monospace;font-size:10.5px;color:#8fb6d6;white-space:pre-wrap;word-break:break-all}
+/* 任务详情弹层 */
+.mg-modal-card{width:720px;max-width:94vw;max-height:86vh;overflow:hidden;display:flex;flex-direction:column}
+.mg-modal-card .sat-modal-body{overflow:auto;flex:1;padding:12px 16px}
+.mg-detail-hd{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:11px;color:#7fa8c8;padding-bottom:9px;border-bottom:1px solid #173857}
+.mg-detail-hd b{color:var(--cyan);font-weight:600}
+.mg-detail-hd .pill{font-size:10px}
+.mg-detail-sec{font-size:11px;color:#5d84a4;margin:12px 0 6px;display:flex;align-items:center;gap:8px}
+.mg-detail-sec .mg-tip{font-size:10px;color:#46627d}
+.mg-detail-tbl{width:100%;border-collapse:collapse;font-size:11px}
+.mg-detail-tbl th{background:#0a1d31;color:#7fa8c8;font-weight:500;text-align:left;padding:6px 7px;position:sticky;top:0;z-index:1}
+.mg-detail-tbl td{padding:6px 7px;border-bottom:1px solid #12263d;color:#9dbddb;cursor:pointer;transition:background .12s}
+.mg-detail-tbl tr:hover td{background:#0c2440}
+.mg-detail-tbl tr.on td{background:#123a5c;box-shadow:inset 0 0 0 1px #2c6b9c}
+.mg-detail-tbl .r{text-align:right}
+.mg-detail-tbl .sat{font-weight:600;color:var(--txt)}
+.mg-detail-tbl i{display:block;color:#5d84a4;font-size:10px;font-style:normal;margin-top:2px}
+.mg-detail-tbl .pl-tilt-on{color:#ffb020}
+.mg-detail-tbl .pl-cov{color:var(--cyan)}
+.track-float{position:absolute;left:14px;bottom:14px;width:322px;z-index:5;background:linear-gradient(180deg,#0a2038f2,#061423fa);border:1px solid #1b4566;border-radius:10px;padding:9px 12px;font-size:11px;color:var(--sub);box-shadow:0 12px 30px #0008,inset 0 1px 0 #8cc4fb12}
+.track-float b{color:var(--cyan);font-weight:600;font-variant-numeric:tabular-nums}
+.track-float div{margin:3px 0}
+.track-float .hdr{display:flex;align-items:center;gap:7px;color:var(--txt);font-weight:600;margin-bottom:5px;font-size:12px}
+.track-float .hdr:before{content:'';width:6px;height:6px;border-radius:50%;background:var(--cyan);box-shadow:0 0 7px #00d4ffcc;flex:0 0 auto}
+.track-float .hdr .sp{flex:1}
+.track-float .hdr button{background:none;border:1px solid #24507a;color:var(--sub);border-radius:5px;font-size:10px;padding:2px 7px;cursor:pointer;transition:.14s}
+.track-float .hdr button:hover{color:var(--cyan);border-color:var(--cyan)}
+
+/* 行政区划选择弹窗 */
+.region-list{max-height:340px;overflow:auto;border:1px solid #14293f;border-radius:6px;background:#04101e}
+.region-item{display:flex;align-items:center;gap:8px;padding:7px 10px;font-size:12px;color:var(--txt);cursor:pointer;border-bottom:1px solid #0d2033}
+.region-item:hover{background:#0d2743}
+.region-item .lv{font-size:9px;color:var(--dim);border:1px solid #1d4468;border-radius:3px;padding:0 4px}
+.region-item .go{margin-left:auto;color:var(--cyan);font-size:11px}
+.region-crumb{display:flex;align-items:center;gap:6px;font-size:11px;color:var(--sub);margin-bottom:8px;flex-wrap:wrap}
+.region-crumb b{color:var(--cyan);font-weight:500;cursor:pointer}
+.mini-fld{display:flex;align-items:center;gap:6px;margin-bottom:8px}
+.mini-fld label{font-size:11px;color:var(--sub);width:52px;flex:0 0 52px}
+.mini-fld input{flex:1;background:#061225;border:1px solid #22456b;color:var(--txt);border-radius:5px;font-size:12px;padding:6px 8px;min-width:0}
+.scope-tools{display:flex;gap:5px;flex-wrap:wrap;margin-bottom:7px}
+.wkt-preview{font-size:10px;color:var(--dim);font-family:Consolas,monospace;word-break:break-all;background:#04101e;padding:6px;border-radius:4px;max-height:46px;overflow:auto;margin-top:5px}
+
+/* ============ 刷新恢复会话的过渡层 ============
+   有本地 token 时，在 HTML 解析最早期就给 <html> 加 restoring 类：
+   登录页和主界面都先藏起来，只显示这个遮罩。等 /api/auth/me 校验完
+   （成功进主界面 / 失败退回登录页）再移除类，避免刷新时先闪一下登录页。 */
+#restoreMask{display:none;position:absolute;inset:0;z-index:100;background:var(--bg0);flex-direction:column;align-items:center;justify-content:center;gap:16px;color:var(--sub);font-size:13px;letter-spacing:3px}
+html.restoring #restoreMask{display:flex}
+html.restoring #loginView,html.restoring #appView{display:none!important}
+.restore-spin{width:36px;height:36px;border:3px solid #1b3355;border-top-color:var(--cyan);border-radius:50%;animation:restoreSpin .8s linear infinite}
+@keyframes restoreSpin{to{transform:rotate(360deg)}}

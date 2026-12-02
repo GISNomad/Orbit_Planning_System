@@ -1,0 +1,28 @@
+# ===== 构建产物 =====
+target/
+docs/
+web/dist/
+web/assets/cesium/tiles
+
+# ===== 前端依赖 =====
+web/node_modules/
+
+# ===== IDE =====
+.idea/
+.vscode/
+*.iml
+
+# ===== 临时文件与调试产物 =====
+*.tmp
+*.log
+tmp-*
+preview-*.png
+*.swp
+
+# ===== 本地配置覆盖 =====
+application-local.yml
+*.local.yml
+
+# ===== 操作系统 =====
+.DS_Store
+Thumbs.db

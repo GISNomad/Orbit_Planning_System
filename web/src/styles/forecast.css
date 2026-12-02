@@ -1,0 +1,56 @@
+/* ============ 右下角预报弹出层 ============ */
+.fc-dock{position:absolute;right:14px;bottom:14px;width:432px;max-height:58vh;display:none;flex-direction:column;background:linear-gradient(180deg,#0a2038f7,#061423fb);border:1px solid #1b4566;border-radius:11px;z-index:7;box-shadow:0 14px 40px #000b,inset 0 1px 0 #8cc4fb12;overflow:hidden}
+.fc-dock.show{display:flex}
+.fc-head{display:flex;align-items:center;gap:8px;padding:9px 12px;border-bottom:1px solid #12324c;font-size:12px;color:var(--cyan);font-weight:600;flex:0 0 auto;letter-spacing:.04em}
+.fc-head .sp{flex:1}
+.fc-head .sub{font-size:10px;color:var(--dim);font-weight:400}
+.fc-head button{background:none;border:none;color:var(--sub);cursor:pointer;font-size:16px;line-height:1}
+.fc-head button:hover{color:var(--red)}
+.fc-body{overflow:auto;padding:9px 11px;font-size:11px}
+.fc-row{display:flex;align-items:center;gap:8px;padding:7px 9px;border:1px solid #173857;border-radius:7px;margin-bottom:6px;background:#0a1d33;cursor:pointer}
+.fc-row:hover{border-color:#2b6a9c;background:#0d2743}
+.fc-row.soon{border-left:3px solid #ffb020}
+.fc-row.flying{border-left:3px solid var(--green);background:#0c2a24}
+.fc-row .nm{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;color:var(--txt);font-weight:600}
+.fc-row .cd{font-family:Consolas,monospace;font-size:13px;color:var(--cyan);font-variant-numeric:tabular-nums}
+.fc-row .tm{color:var(--dim);font-size:10px;white-space:nowrap}
+.fc-empty{padding:26px;text-align:center;color:var(--dim)}
+.sim-float{position:absolute;left:50%;transform:translateX(-50%);bottom:16px;width:380px;max-width:calc(100% - 240px);background:linear-gradient(180deg,#0a2038f2,#061423fa);border:1px solid #1b4566;border-radius:10px;padding:10px 14px;z-index:5;display:none;box-shadow:0 12px 30px #0008,inset 0 1px 0 #8cc4fb12}
+.sim-float .row{display:flex;justify-content:space-between;font-size:12px;color:var(--sub);margin-bottom:7px}
+.sim-float .row b{color:var(--cyan);font-weight:600}
+.dock{position:relative;width:420px;flex:0 0 420px;height:auto;background:#071a2f;border-right:1px solid var(--line);display:flex;flex-direction:column;min-height:0;transition:width .18s,flex-basis .18s}
+.dock-resizer{position:absolute;right:-3px;top:0;bottom:0;width:7px;cursor:col-resize;z-index:9}
+.dock-resizer:hover{background:#00d4ff55}
+.dock-body{flex:1;overflow-y:auto;overflow-x:hidden;padding:10px 14px;min-height:0}
+.dock-body .card{padding:12px 14px;margin-bottom:10px}
+.dock-body .card h3{font-size:12px;margin-bottom:10px}
+.dock-body .page-head{margin-bottom:10px}
+.dock-body .page-head h2{font-size:15px}
+.dock-body .mapbox{display:none}
+.dock-body .progress-wrap{margin:10px 0}
+.dock-body textarea.fld-in{min-height:48px}
+/* 左面板折叠：有结果时把面板收成窄条，地图区域完整可用 */
+.dock-toggle{position:absolute;right:-12px;top:50%;transform:translateY(-50%);z-index:12;width:24px;height:24px;
+  border:1px solid #24507a;background:#0c2440;color:var(--sub);border-radius:6px;cursor:pointer;
+  font-size:14px;line-height:1;display:flex;align-items:center;justify-content:center;transition:.14s}
+.dock-toggle:hover{color:var(--cyan);border-color:var(--cyan)}
+.dock.collapsed{width:34px!important;flex-basis:34px!important}
+/* 用 !important 压过卫星跟踪页的 #content.fill{display:flex}（ID 选择器优先级更高） */
+.dock.collapsed .dock-body,.dock.collapsed .dock-resizer{display:none!important}
+.dock.collapsed .dock-toggle{right:5px;top:10px;transform:none}
+/* 任务详情右侧抽屉：无遮罩，地图仍可点击；可收成窄条 */
+.mg-drawer{position:absolute;top:56px;right:0;bottom:0;width:420px;z-index:40;
+  background:linear-gradient(180deg,#08192df7,#061423fa);border-left:1px solid #1b3b5c;
+  box-shadow:-12px 0 32px #0009;display:flex;flex-direction:column;visibility:hidden;
+  transform:translateX(102%);transition:transform .22s ease,width .22s ease}
+.mg-drawer.show{transform:none;visibility:visible}
+.mg-drawer.folded{width:36px;transform:translateX(calc(100% - 36px))}
+.mg-dr-head{display:flex;align-items:center;gap:8px;padding:11px 12px;border-bottom:1px solid #12304d;flex:0 0 auto}
+.mg-dr-head .t{font-size:13px;color:var(--cyan);font-weight:600;white-space:nowrap}
+.mg-dr-head .sp{flex:1}
+.mg-dr-head button{width:26px;height:26px;flex:0 0 auto;border:1px solid #24507a;background:#0c2440;
+  color:var(--sub);border-radius:6px;cursor:pointer;font-size:15px;line-height:1;display:flex;align-items:center;justify-content:center}
+.mg-dr-head button:hover{color:var(--cyan);border-color:var(--cyan)}
+.mg-dr-body{flex:1;overflow-y:auto;padding:12px 14px;min-height:0}
+.mg-drawer.folded .mg-dr-body,.mg-drawer.folded .mg-dr-close,.mg-drawer.folded .mg-dr-head .t,.mg-drawer.folded .mg-dr-head .sp{display:none}
+.mg-drawer.folded .mg-dr-head{padding:11px 5px;justify-content:center}

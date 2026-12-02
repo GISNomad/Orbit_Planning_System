@@ -1,0 +1,63 @@
+/* ============ 球面浮层：统一面板语言（工具条 / 图层面板 / 信息卡） ============ */
+/* 一套视觉：渐变底 + 1px 冷蓝描边 + 11px 圆角 + 内高光 + 深投影 */
+.map-tools{position:absolute;left:14px;top:14px;display:flex;align-items:center;gap:8px;z-index:6}
+.mt-group{display:flex;align-items:center;gap:2px;padding:3px;background:linear-gradient(180deg,#0a2038f5,#061423fa);border:1px solid #1b4566;border-radius:11px;box-shadow:0 12px 30px #0008,inset 0 1px 0 #8cc4fb12}
+.mt-group button{width:28px;height:28px;border-radius:8px;border:none;background:transparent;color:#9dbddb;cursor:pointer;display:flex;align-items:center;justify-content:center;padding:0;transition:.14s}
+.mt-group button svg{width:16px;height:16px;stroke:#9dbddb;fill:none;stroke-width:1.65;stroke-linecap:round;stroke-linejoin:round;transition:.14s}
+.mt-group button:hover{background:#12395a}
+.mt-group button:hover svg{stroke:#dff3ff}
+.mt-group button.on{background:linear-gradient(180deg,#0f4a66,#0a3350);box-shadow:inset 0 0 0 1px #00d4ff77,0 0 12px #00d4ff33}
+.mt-group button.on svg{stroke:var(--cyan)}
+.mt-group button img{width:16px;height:16px;object-fit:contain}
+/* 破坏性操作用灰色，hover 才转红 */
+.mt-group button.danger svg{stroke:#7891a9}
+.mt-group button.danger:hover{background:#3a1220}
+.mt-group button.danger:hover svg{stroke:var(--red)}
+.mt-group .mode-txt{font-size:11px;font-weight:700;letter-spacing:.3px;color:#9dbddb;font-family:Consolas,monospace;transition:.14s}
+.mt-group button:hover .mode-txt{color:#dff3ff}
+.mt-group button.on .mode-txt{color:var(--cyan)}
+
+/* 量算跟随浮层 */
+.meas-tip{position:absolute;left:0;top:0;z-index:8;display:none;pointer-events:none;background:linear-gradient(180deg,#0a2038f7,#061423fa);border:1px solid #1b4566;border-left:2px solid var(--cyan);border-radius:8px;padding:6px 10px;box-shadow:0 10px 24px #000a;white-space:nowrap;font-size:11px;color:var(--txt)}
+.meas-tip.show{display:block}
+.meas-tip b{display:block;color:var(--cyan);font-family:Consolas,monospace;font-size:13px;font-weight:600;font-variant-numeric:tabular-nums}
+.meas-tip .s{color:var(--dim);font-size:10px;margin-top:2px}
+.tool-hint{position:absolute;left:14px;top:56px;z-index:6;font-size:11px;color:#bfe9ff;background:linear-gradient(180deg,#0a2038f5,#061423fa);border:1px solid #1b4566;border-left:2px solid var(--cyan);border-radius:8px;padding:6px 12px;display:none;align-items:center;gap:10px;max-width:min(680px,calc(100% - 210px));box-shadow:0 8px 20px #0008;line-height:1.5}
+.tool-hint.show{display:flex}
+.tool-hint .hint-act{display:none;align-items:center;gap:5px;flex:0 0 auto;padding-left:2px}
+.tool-hint.picking .hint-act{display:flex}
+.tool-hint .hint-act button{font-size:10px;padding:3px 9px;border-radius:5px;border:1px solid #24507a;background:#0c2440;color:#9dbddb;cursor:pointer;line-height:1.5;white-space:nowrap;transition:.15s}
+.tool-hint .hint-act button:hover{border-color:var(--cyan);color:var(--cyan)}
+.tool-hint .hint-act button.pri{background:#0d3a52;border-color:var(--cyan);color:var(--cyan)}
+.tool-hint .hint-act button.pri:hover{background:#12506f;color:#fff}
+
+/* 右上：图层 + 跟踪统计（原来分散在右上四个方块 + 左上状态卡） */
+.gpan{position:absolute;right:14px;top:14px;width:178px;z-index:6;background:linear-gradient(180deg,#0a2038f2,#061423fa);border:1px solid #1b4566;border-radius:11px;box-shadow:0 12px 30px #0008,inset 0 1px 0 #8cc4fb12;overflow:hidden;user-select:none}
+.gpan-head{display:flex;align-items:center;gap:6px;padding:9px 11px 7px}
+.gpan-head .t{font-size:11px;font-weight:600;color:#d6ecff;letter-spacing:.08em}
+.gpan-head .en{flex:1;font-size:8px;letter-spacing:.18em;color:#3d6285}
+.gpan-head .fold{background:none;border:none;color:#5d86a8;cursor:pointer;font-size:13px;line-height:1;padding:0 1px;transition:.14s}
+.gpan-head .fold:hover{color:var(--cyan)}
+.gp-list{padding:0 5px 5px}
+.gp-item{display:flex;align-items:center;gap:8px;width:100%;padding:6px 7px;border:none;background:transparent;border-radius:7px;cursor:pointer;color:#7e9cba;font-size:11px;transition:.14s;text-align:left;font-family:inherit}
+.gp-item .ic{width:15px;flex:0 0 15px;display:flex;align-items:center;justify-content:center;opacity:.72}
+.gp-item .ic svg{width:15px;height:15px;stroke:currentColor;fill:none;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+.gp-item .nm{flex:1}
+.gp-item .dot{width:6px;height:6px;border-radius:50%;background:#25486a;transition:.15s}
+.gp-item:hover{background:#0e2b47;color:#cfe6ff}
+.gp-item.on{color:#d8efff;background:#0c3049}
+.gp-item.on .ic{opacity:1;color:var(--cyan)}
+.gp-item.on .dot{background:var(--cyan);box-shadow:0 0 7px #00d4ffcc}
+.gpan-foot{display:flex;align-items:baseline;gap:6px;padding:7px 11px 8px;border-top:1px solid #12324c;background:#04101d66}
+.gpan-foot .k{font-size:10px;color:#5c7fa0}
+.gpan-foot .v{margin-left:auto;font-size:15px;font-weight:600;color:var(--cyan);font-variant-numeric:tabular-nums;line-height:1.1}
+.gpan.collapsed .gp-list,.gpan.collapsed .gpan-foot{display:none}
+/* 窄屏：工具条与图层面板同时收缩，避免在球面中间撞上 */
+@media (max-width:1280px){
+  .map-tools{left:10px;top:10px;gap:6px}
+  .mt-group{padding:2px;border-radius:9px}
+  .mt-group button{width:26px;height:26px}
+  .mt-group button svg{width:15px;height:15px}
+  .tool-hint{left:10px;top:48px}
+  .gpan{right:10px;top:10px;width:166px}
+}

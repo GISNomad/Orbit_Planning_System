@@ -1,0 +1,14 @@
+/* ================= 方案C：工作台式主页面 ================= */
+/* 二级导航并入顶栏，与标题同排，省掉原来那 40px 的独立一行 */
+.modtabs{display:flex;align-items:center;gap:2px;margin-left:6px;padding-left:14px;border-left:1px solid #1b3355;min-width:0;overflow:hidden}
+.modtab{display:flex;align-items:center;height:30px;padding:0 13px;font-size:12.5px;color:var(--sub);cursor:pointer;border-radius:6px;white-space:nowrap;transition:.15s}
+.modtab:hover{color:#fff;background:#0d2a48}
+.modtab.active{color:var(--cyan);background:#0e3b58;box-shadow:inset 0 0 0 1px #1d6b92;font-weight:600}
+/* 窄屏时先牺牲版本标签，保证六个导航不被挤掉 */
+@media (max-width:1366px){.topbar .tag{display:none}}
+@media (max-width:1200px){.topbar .logo{font-size:14px}.modtab{padding:0 9px;font-size:12px}}
+.workspace{flex:1;display:flex;flex-direction:row;min-height:0}
+.globePane{flex:1;min-height:0;position:relative;background:#030b16;overflow:hidden}
+#cesiumContainer{position:absolute;inset:0}
+.cesium-viewer-bottom{margin:2px 8px!important;font-size:10px!important;opacity:.65}
+.cesium-widget-credits{display:none!important}

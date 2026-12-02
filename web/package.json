@@ -1,0 +1,19 @@
+{
+  "name": "vgs-web",
+  "version": "1.0.0",
+  "private": true,
+  "description": "VGS 遥感数据处理平台前端（原生 ES Module + Vite）",
+  "scripts": {
+    "dev": "vite --host 127.0.0.1 --port 5173",
+    "build": "vite build && node scripts/build/postbuild.js",
+    "preview": "vite preview --host 127.0.0.1 --port 5174",
+    "test:api": "node scripts/regression/e2e-perm-live.js && node scripts/regression/e2e-sat-duplicate.js",
+    "test:ui": "bash scripts/regression/clean-run.sh scripts/regression/e2e-vite-smoke.js && bash scripts/regression/clean-run.sh scripts/regression/e2e-perm-menu.js"
+  },
+  "devDependencies": {
+    "acorn": "^8.19.0",
+    "acorn-walk": "^8.3.5",
+    "vite": "^8.4.1",
+    "vite-plugin-singlefile": "^2.3.4"
+  }
+}

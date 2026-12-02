@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>多星资源联合调度 · 遥感数据处理平台</title>
+<link rel="stylesheet" href="/src/styles/index.css">
+<script>
+/* 页面刚解析就判断：本地有 token 说明是刷新恢复，先藏起登录页和主界面，
+   只留恢复遮罩，等 /api/auth/me 校验完再决定显示哪个，避免登录页闪现。 */
+try{if(localStorage.getItem('vgs_token'))document.documentElement.classList.add('restoring')}catch(e){}
+</script>
+<!-- Cesium（5.9MB）不在登录页加载：登录流程里按需注入，注册见 loadCesium() -->
+</head>
+<body>
+<body>
+
+<!-- 刷新恢复会话时的过渡遮罩（有 token 时由 head 脚本启用） -->
+<div id="restoreMask">
+  <div class="restore-spin"></div>
+  <div>正在恢复会话…</div>
+</div>
+
+<!-- ==================== 登录页 ==================== -->
+<div id="loginView">
+  <div class="world">
+    <div class="world-bg"></div>
+    <div class="world-globe">
+      <div class="world-globe-pole"></div>
+      <div class="world-globe-doms-container"></div>
+      <div class="world-globe-halo"></div>
+    </div>
+  </div>
+  <div class="scanline"></div>
+  <div class="login-wrap">
+    <div class="brand">
+      <div class="mark"><i></i></div>
+      <div>
+        <h1>多星资源<span>联合调度</span></h1>
+        <div class="en">REMOTE SENSING · MISSION PLATFORM</div>
+      </div>
+    </div>
+    <div class="login-card">
+      <h2>系统登录</h2>
+      <div class="fld"><label>用户名</label><input id="loginUser" value="admin" placeholder="请输入用户名"></div>
+      <div class="fld"><label>密码</label><input id="loginPass" type="password" value="111111" placeholder="请输入密码"></div>
+      <button class="btn-login" id="btnLogin" onclick="doLogin()">登 录</button>
+      <div class="login-err" id="loginErr"></div>
+      <div class="login-foot"><span>支持本地认证 / 统一认证接入</span><span>v1.0</span></div>
+    </div>
+  </div>
+  <div class="login-hint">地球自转效果复用自原系统 CSS Globe · __IMG_CREDIT__</div>
+</div>
+
+<!-- ==================== 主框架 ==================== -->
+<div id="appView">
+  <div class="topbar">
+    <div class="logo">◈ <b>VGS</b> 遥感数据处理平台</div>
+    <div class="modtabs" id="modtabbar"></div>
+    <div class="spacer"></div>
+    <div class="tag">Spring Boot 4.2 / JDK 21</div>
+    <div class="clock" id="clock"></div>
+    <div class="user"><span class="dot" id="userDot">U</span><span id="userName">—</span><span class="session-left" id="sessionLeft"></span></div>
+    <div class="logout" onclick="doLogout()">退出</div>
+  </div>
+  <div class="workspace">
+    <div class="dock" id="dock">
+      <div class="dock-body" id="content"></div>
+      <div class="dock-resizer" id="dockResizer" title="拖动调整宽度" onmousedown="startResize(event)"></div>
+      <button class="dock-toggle" id="dockToggle" onclick="toggleDock()" title="收起左面板">‹</button>
+    </div>
+    <div class="globePane" id="globePane">
+      <div id="cesiumContainer"></div>
+      <div class="map-tools" id="mapTools">
+        <div class="mt-group">
+          <button id="mtOverhead" title="过顶预报：点选目标点，自动扩成 10km×10km" onclick="mapTool('overhead')"><svg viewBox="0 0 24 24"><path d="M12 3.2v9.2"/><path d="M8.8 9.6 12 12.8l3.2-3.2"/><circle cx="12" cy="17.4" r="2.7"/></svg></button>
+          <button id="mtPass" title="过境预报：按当前范围算各星入境/出境时间" onclick="mapTool('pass')"><svg viewBox="0 0 24 24"><path d="M3.2 9.6c4-3.6 9.6-3.6 13.6 0"/><circle cx="19.4" cy="6.2" r="1.7"/><path d="M5.4 14.6h13.2v5.2H5.4z" stroke-dasharray="2.4 2"/></svg></button>
+        </div>
+        <div class="mt-group">
+          <button id="mtPoly" title="绘制区域（多边形，双击闭合）" onclick="mapTool('poly')"><svg viewBox="0 0 24 24"><path d="M12 3.6 20.2 9.6 17.2 19.4H6.8L3.8 9.6z" stroke-dasharray="3 2.4"/><circle cx="12" cy="3.6" r="1.1" fill="currentColor" stroke="none"/></svg></button>
+          <button id="mtBbox" title="框选矩形（点两个对角）" onclick="mapTool('bbox')"><svg viewBox="0 0 24 24"><rect x="3.6" y="5.6" width="16.8" height="12.8" rx="1.6" stroke-dasharray="3 2.4"/></svg></button>
+          <button id="mtUpload" title="上传范围文件（shp 需连同 .prj 打包成 zip，或 GeoJSON）" onclick="mapTool('upload')"><svg viewBox="0 0 24 24"><path d="M12 15.4V3.8"/><path d="M7.6 8.2 12 3.8l4.4 4.4"/><path d="M4.4 14.6v4a1.6 1.6 0 0 0 1.6 1.6h11.9a1.6 1.6 0 0 0 1.6-1.6v-4"/></svg></button>
+          <button id="mtCenter" title="输入中心点坐标与半径" onclick="mapTool('center')"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="7.4" stroke-dasharray="2.6 2.2"/><circle cx="12" cy="12" r="1.4" fill="currentColor" stroke="none"/><path d="M12 12 17.4 6.6"/></svg></button>
+          <button id="mtRegion" title="按行政区划选择" onclick="mapTool('region')"><svg viewBox="0 0 24 24"><path d="M3.2 6.6 8.6 4.4l6 2.4 6.2-1.8v11l-6.2 1.8-6-2.4-5.4 2.2z"/><path d="M8.6 4.4v11M14.6 6.8v11"/></svg></button>
+          <button id="mtClear" class="danger" title="清除范围与量算" onclick="mapTool('clear')"><svg viewBox="0 0 24 24"><path d="M4.8 7h14.4"/><path d="M9.4 7V4.6h5.2V7"/><path d="M6.9 7l.9 12.4h8.4L17.1 7"/></svg></button>
+        </div>
+        <div class="mt-group">
+          <button id="mtDist" title="测距：连续点击节点，双击/右键结束" onclick="mapTool('dist')"><svg viewBox="0 0 24 24"><path d="M4.6 19.4 19.4 4.6"/><path d="M4 15.4v4.6h4.6"/><path d="M15.4 4h4.6v4.6"/></svg></button>
+          <button id="mtArea" title="面积量算：点击顶点围成多边形，双击/右键闭合" onclick="mapTool('area')"><svg viewBox="0 0 24 24"><path d="M12 3.6 20.4 9.4 18.2 19.4H5.8L3.6 9.4z" fill="currentColor" fill-opacity=".2"/><path d="M12 3.6 20.4 9.4 18.2 19.4H5.8L3.6 9.4z"/><path d="M7.6 9.6h8.8M6.6 14.4h10.8" stroke-width="1.2" opacity=".55"/></svg></button>
+        </div>
+        <div class="mt-group">
+          <button id="mtZoomIn" title="放大" onclick="viewTool('zoomIn')"><svg viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="6.6"/><path d="M15.4 15.4 20.8 20.8"/><path d="M7.6 10.5h5.8M10.5 7.6v5.8"/></svg></button>
+          <button id="mtZoomOut" title="缩小" onclick="viewTool('zoomOut')"><svg viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="6.6"/><path d="M15.4 15.4 20.8 20.8"/><path d="M7.6 10.5h5.8"/></svg></button>
+          <button id="mtMode" title="切换二维 / 三维视角" onclick="viewTool('mode')"><span class="mode-txt" id="mtModeTxt">3D</span></button>
+          <button id="mtHome" title="回到默认视角（中国全境）" onclick="viewTool('home')"><svg viewBox="0 0 24 24"><path d="M3.4 10.6 12 3.4l8.6 7.2"/><path d="M6.1 9.6V20.2h11.8V9.6"/><path d="M10 20.2v-5.4h4v5.4"/></svg></button>
+          <button id="mtShot" title="截取场景" onclick="trackScreenshot()"><svg viewBox="0 0 24 24"><path d="M3.4 8.6h3.5l1.4-2.2h7.4l1.4 2.2h3.5v10.2H3.4z"/><circle cx="12" cy="13.6" r="3.1"/></svg></button>
+        </div>
+      </div>
+      <div class="meas-tip" id="measTip"></div>
+      <div class="tool-hint" id="toolHint"><span id="toolHintTxt"></span>
+        <span class="hint-act" id="hintAct">
+          <button class="pri" id="hintOk" onclick="finishScopePick()">闭合</button>
+          <button onclick="cancelScopePick()">取消</button>
+        </span>
+      </div>
+      <div class="fc-dock" id="fcDock">
+        <div class="fc-head"><span id="fcTitle">过顶预报</span><span class="sub" id="fcSub"></span><span class="sp"></span>
+          <button onclick="closeFcDock()" title="关闭">×</button></div>
+        <div class="fc-body" id="fcBody"></div>
+      </div>
+      <div class="sim-float" id="simFloat">
+        <div class="row"><span id="simFloatMsg">仿真运行中…</span><b id="simFloatPct">0%</b></div>
+        <div class="progress"><div class="bar" id="simFloatBar"></div></div>
+      </div>
+      <div class="gpan" id="globePanel">
+        <div class="gpan-head"><span class="t">图层</span><span class="en">LAYERS</span>
+          <button class="fold" id="gpanFold" title="收起 / 展开" onclick="togglePanelFold()">−</button></div>
+        <div class="gp-list" id="gpList">
+          <button class="gp-item on" data-layer="strips" onclick="toggleLayer(this,'strips')" title="条带缓存图层">
+            <span class="ic"><svg viewBox="0 0 24 24"><path d="M12 3.4 20.6 8 12 12.6 3.4 8z"/><path d="M3.4 13.4 12 18l8.6-4.6"/></svg></span>
+            <span class="nm">条带缓存</span><span class="dot"></span></button>
+          <button class="gp-item on" data-layer="mission" onclick="toggleLayer(this,'mission')" title="任务区图层">
+            <span class="ic"><svg viewBox="0 0 24 24"><path d="M3.6 8.4V3.6h4.8M15.6 3.6h4.8v4.8M20.4 15.6v4.8h-4.8M8.4 20.4H3.6v-4.8"/><path d="M8.4 9.6h7.2v4.8H8.4z" stroke-dasharray="2 2"/></svg></span>
+            <span class="nm">任务区</span><span class="dot"></span></button>
+          <button class="gp-item" data-layer="lighting" onclick="toggleLayer(this,'lighting')" title="昼夜光照">
+            <span class="ic"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2.8v2.4M12 18.8v2.4M2.8 12h2.4M18.8 12h2.4M5.3 5.3l1.7 1.7M17 17l1.7 1.7M18.7 5.3 17 7M7 17l-1.7 1.7"/></svg></span>
+            <span class="nm">昼夜光照</span><span class="dot"></span></button>
+          <button class="gp-item on" data-layer="ground" onclick="toggleLayer(this,'ground')" title="地面站">
+            <span class="ic"><svg viewBox="0 0 24 24"><path d="M12 20.6v-7.2"/><path d="M8.6 7.4a4.8 4.8 0 0 1 6.8 0"/><path d="M5.8 4.6a8.8 8.8 0 0 1 12.4 0"/><path d="M9 20.6h6"/></svg></span>
+            <span class="nm">地面站</span><span class="dot"></span></button>
+        </div>
+        <div class="gpan-foot" id="globeStat"><span class="k">跟踪卫星</span><span class="v" id="globeStatValue">—</span></div>
+      </div>
+      <div class="track-float" id="trSub" style="display:none"></div>
+      <!-- 资源管理详情面板：和资源列表一起构成纯表单工作台，覆盖地图区 -->
+      <div class="rs-pane" id="rsPane">
+        <div class="rs-head"><span class="t" id="rsHeadTitle">资源详情</span>
+          <span class="sub" id="rsHeadSub"></span><span class="sp"></span>
+          <button class="rs-btn danger" id="rsHeadDel" style="display:none" onclick="rsDelete(RS.sel)">删除</button>
+          <button class="rs-btn" onclick="rsCloseDetail()">关闭</button></div>
+        <div class="rs-body" id="rsBody"><div class="rs-empty">从左侧列表选择一条资源，或点「新增」</div></div>
+      </div>
+      <!-- 系统管理详情面板：三 tab 表单工作台，覆盖地图区（表格需要宽屏） -->
+      <div class="rs-pane" id="sysPane">
+        <div class="rs-head"><span class="t">系统管理</span><span class="sp"></span>
+          <button class="rs-btn" onclick="navigate('resource')">前往资源管理</button></div>
+        <div class="rs-body" id="sysBody"></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- 行政区划选择 -->
+<div class="sat-modal" id="regionModal" onclick="if(event.target===this)closeRegionModal()">
+  <div class="sat-modal-card" style="width:430px">
+    <div class="sat-modal-head"><span>选择行政区划 <i class="qhint" title="点条目右侧「选择」直接用该区域的面；点名称进入下一级。">?</i></span><span class="sp"></span><button onclick="closeRegionModal()">×</button></div>
+    <div class="sat-modal-body">
+      <div class="mini-fld"><label>搜索</label><input id="rgSearch" placeholder="输入名称后回车，如：河北" onkeydown="if(event.key==='Enter')regionSearch()"></div>
+      <div class="region-crumb" id="rgCrumb"></div>
+      <div class="region-list" id="rgList"><div class="empty" style="padding:20px">加载中…</div></div>
+    </div>
+  </div>
+</div>
+
+<!-- 中心点 + 半径 -->
+<div class="sat-modal" id="centerModal" onclick="if(event.target===this)closeCenterModal()">
+  <div class="sat-modal-card" style="width:360px">
+    <div class="sat-modal-head"><span>按中心点生成范围</span><span class="sp"></span><button onclick="closeCenterModal()">×</button></div>
+    <div class="sat-modal-body">
+      <div class="mini-fld"><label>经度</label><input id="ctLon" value="116.4"></div>
+      <div class="mini-fld"><label>纬度</label><input id="ctLat" value="39.9"></div>
+      <div class="mini-fld"><label>半径km</label><input id="ctR" value="50"></div>
+      <div style="display:flex;gap:8px;justify-content:flex-end;margin-top:10px">
+        <button class="btn ghost" onclick="closeCenterModal()">取消</button>
+        <button class="btn" onclick="applyCenterScope()">生成范围</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<input type="file" id="scopeFile" accept=".json,.geojson,.zip,.shp,application/json,application/zip" style="display:none" onchange="onScopeFile(this)">
+
+<!-- 卫星详情弹窗 -->
+<div class="sat-modal" id="satModal" onclick="if(event.target===this)trackCloseDetail()">
+  <div class="sat-modal-card">
+    <div class="sat-modal-head"><span id="smTitle">卫星详情</span><span class="sp"></span><button onclick="trackCloseDetail()">×</button></div>
+    <div class="sat-modal-body" id="smBody"></div>
+  </div>
+</div>
+<!-- 任务详情右侧抽屉（无遮罩，地图仍可点；可收成窄条） -->
+<div class="mg-drawer" id="mgDrawer">
+  <div class="mg-dr-head"><span class="t" id="mgTitle">任务详情</span><span class="sp"></span>
+    <button id="mgDrFold" onclick="toggleMgDrawer()" title="收起详情">›</button>
+    <button class="mg-dr-close" onclick="mgCloseDetail()" title="关闭">×</button></div>
+  <div class="mg-dr-body" id="mgBody"><div class="empty">加载中…</div></div>
+</div>
+<!-- 系统管理新增/编辑弹层 -->
+<div class="sat-modal" id="sysModal" onclick="if(event.target===this)sysCloseModal()">
+  <div class="sat-modal-card" style="width:560px">
+    <div class="sat-modal-head"><span id="sysModalTitle">编辑</span><span class="sp"></span><button onclick="sysCloseModal()">×</button></div>
+    <div class="sat-modal-body" id="sysModalBody"></div>
+  </div>
+</div>
+
+<!-- PerspectiveTransform 库（构建时内嵌） -->
+<!-- PerspectiveTransform 与主逻辑由 Vite 以 ES Module 注入 -->
+<script type="module" src="/src/main.js"></script>
+</body>
+</html>

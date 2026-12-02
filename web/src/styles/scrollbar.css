@@ -1,0 +1,13 @@
+/* ============ 全局细滚动条 ============ */
+/* 注意：Chromium 一旦认到 scrollbar-width/scrollbar-color 就会忽略 ::-webkit-scrollbar，
+   导致又粗又带头尾箭头。所以标准属性只在不支持伪元素的浏览器（Firefox）里兜底。 */
+@supports not selector(::-webkit-scrollbar){
+  *{scrollbar-width:thin;scrollbar-color:#1d4468 transparent}
+}
+::-webkit-scrollbar{width:6px;height:6px}
+::-webkit-scrollbar-button{display:none;width:0;height:0}
+::-webkit-scrollbar-track{background:transparent}
+::-webkit-scrollbar-thumb{background:#1d4468;border-radius:3px;border:1px solid transparent;background-clip:padding-box}
+::-webkit-scrollbar-thumb:hover{background:#2b6a9c;background-clip:padding-box}
+::-webkit-scrollbar-thumb:active{background:#3a86bd;background-clip:padding-box}
+::-webkit-scrollbar-corner{background:transparent}

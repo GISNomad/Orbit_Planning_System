@@ -1,0 +1,7 @@
+:root{
+  --bg0:#050b18; --bg1:#0a1526; --bg2:#0d1c33; --panel:#0f2038;
+  --line:#1b3355; --cyan:#00d4ff; --blue:#2b7cff; --green:#1fd18a;
+  --txt:#e7f2ff; --sub:#8fa7c4; --dim:#5c7596; --red:#ff5b6e;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%;font-family:-apple-system,"Microsoft YaHei","Segoe UI",sans-serif;background:var(--bg0);color:var(--txt);overflow:hidden}

@@ -1,0 +1,78 @@
+server:
+  port: 8081
+
+spring:
+  application:
+    name: vgs-boot
+  datasource:
+    url: jdbc:postgresql://127.0.0.1:5432/vgs_dz
+    username: postgres
+    password: postgres
+    driver-class-name: org.postgresql.Driver
+  mvc:
+    pathmatch:
+      # Boot 4 移除了 ant_path_matcher，仅保留 PATH_PATTERN_PARSER
+      matching-strategy: PATH_PATTERN_PARSER
+
+# ==================== 认证配置 ====================
+# 本系统既可独立登录(local)，也可作为大系统的一部分接入统一认证(sso)
+auth:
+  # local=本地 sys_user 表登录；sso=接入上级统一认证（配置切换，业务代码不变）
+  mode: local
+  # 本地签发的 JWT，供后续大系统验证或本系统无状态鉴权
+  jwt:
+    secret: vgs-boot-local-jwt-secret-change-me-in-production-32bytes
+    expire-minutes: 720
+    issuer: vgs-boot
+  # sso 模式预留：大系统统一认证地址（mode=sso 时生效）
+  sso:
+    login-url: http://127.0.0.1:9000/auth/login
+    verify-url: http://127.0.0.1:9000/auth/verify
+    client-id: vgs-boot
+    client-secret: change-me
+    connect-timeout-ms: 3000
+    read-timeout-ms: 5000
+
+# ==================== 加密配置（密评）====================
+# 字段级加解密：TypeHandler 标注字段，算法/实现可配置切换，业务代码不变
+crypto:
+  # 总开关：false=明文透传（存量数据平滑迁移用），true=按字段加解密
+  enabled: true
+  # 实现：local=本地 SM4；remote=第三方加密机 HTTP 接口
+  provider: local
+  # 密文前缀含算法与版本，便于将来识别/迁移/轮换密钥
+  algorithm: SM4
+  version: v1
+  local:
+    # 密钥 Base64（16 字节 = 128 bit，SM4 硬性要求）
+    # 生产环境务必从环境变量或密钥管理系统注入，勿写死在配置里
+    key: "MDEyMzQ1Njc4OWFiY2RlZg=="
+    # CBC 模式 IV，16 字节 Base64
+    iv: "ZmVkY2JhOTg3NjU0MzIxMA=="
+  remote:
+    # 第三方加密机接口（密评场景：密钥不出加密机）
+    url: http://127.0.0.1:9001/crypto
+    encrypt-path: /encrypt
+    decrypt-path: /decrypt
+    app-id: vgs-boot
+    app-key: change-me
+    connect-timeout-ms: 3000
+    read-timeout-ms: 5000
+
+# ==================== 条带缓存定时任务 ====================
+# 每天凌晨预热未来 N 天条带；快速规划直接查缓存，不实时算 SGP4。
+# 手动触发一次：POST /api/tasks/strip/generate
+vgs:
+  strip:
+    schedule-enabled: false   # 骨架阶段默认关闭，调试用手动触发；上线改 true
+    cron: "0 0 2 * * *"       # 每天 02:00（Asia/Shanghai）
+    days-ahead: 6
+
+mybatis-plus:
+  mapper-locations: classpath*:mapper/**/*.xml
+  configuration:
+    map-underscore-to-camel-case: true
+
+logging:
+  level:
+    com.gisnomad.vgs: debug

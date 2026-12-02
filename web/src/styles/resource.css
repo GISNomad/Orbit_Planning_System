@@ -1,0 +1,71 @@
+/* ============ 资源管理：左侧列表 + 右侧详情表单（不用地图） ============ */
+.rs-pane{position:absolute;inset:0;z-index:8;display:none;flex-direction:column;background:#071729;border-left:1px solid var(--line)}
+.rs-pane.show{display:flex}
+.rs-head{display:flex;align-items:center;gap:10px;padding:11px 16px;border-bottom:1px solid #12304d;background:linear-gradient(90deg,#0a2038,#071729);flex:0 0 auto}
+.rs-head .t{font-size:13px;color:var(--cyan);font-weight:600}
+.rs-head .sub{font-size:11px;color:var(--dim)}
+.rs-head .sp{flex:1}
+.rs-body{flex:1;overflow:auto;padding:14px 18px;min-height:0}
+.rs-empty{height:100%;display:flex;align-items:center;justify-content:center;color:var(--dim);font-size:13px}
+.rs-sec{margin:0 0 10px;font-size:12px;color:var(--cyan);font-weight:600;display:flex;align-items:center;gap:8px;padding-bottom:6px;border-bottom:1px solid #16324e}
+.rs-sec::before{content:'';width:3px;height:12px;background:var(--cyan)}
+.rs-sec .sp{flex:1}
+.rs-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px 14px;margin-bottom:16px}
+.rs-grid.c2{grid-template-columns:repeat(2,minmax(0,1fr))}
+.rs-f{display:flex;flex-direction:column;gap:4px;min-width:0}
+.rs-f label{font-size:10.5px;color:var(--sub)}
+.rs-f input,.rs-f select,.rs-f textarea{width:100%;background:#061225;border:1px solid #22456b;border-radius:5px;color:var(--txt);font-size:12px;padding:7px 9px;outline:none;min-width:0}
+.rs-f input:focus,.rs-f select:focus,.rs-f textarea:focus{border-color:var(--cyan)}
+.rs-f input[readonly]{color:var(--dim);background:#04101e}
+.rs-f textarea{resize:vertical;line-height:1.5;font-family:Consolas,monospace;font-size:11px}
+.rs-mini{font-size:10px;color:var(--dim)}
+.rs-color{width:34px!important;height:32px;padding:2px!important;cursor:pointer}
+.rs-acts{display:flex;gap:8px;align-items:center;margin-top:6px}
+.rs-btn{font-size:11px;padding:6px 11px;border:1px solid #24507a;background:#0c2440;color:var(--sub);border-radius:5px;cursor:pointer;white-space:nowrap}
+.rs-btn:hover{border-color:var(--cyan);color:var(--cyan)}
+.rs-btn.pri{background:linear-gradient(90deg,#0066ff,#00a8e0);border-color:transparent;color:#fff;font-weight:600}
+.rs-btn.pri:hover{filter:brightness(1.12);color:#fff}
+.rs-btn.danger:hover{border-color:#e0574c;color:#e0574c}
+.rs-btn:disabled{opacity:.45;cursor:wait}
+.rs-msg{font-size:11px;color:var(--dim);min-height:15px}
+.rs-msg.ok{color:var(--green)}.rs-msg.err{color:var(--red)}
+/* 传感器子表 */
+.rs-sens{width:100%;border-collapse:collapse;font-size:11px;margin-bottom:12px}
+.rs-sens th{position:sticky;top:0;background:#0d1f36;color:var(--dim);font-weight:500;text-align:left;padding:6px;border-bottom:1px solid var(--line);white-space:nowrap}
+.rs-sens td{padding:5px 6px;border-bottom:1px solid #12263d;vertical-align:middle}
+.rs-sens input,.rs-sens select{width:100%;background:#061225;border:1px solid #1b3f61;border-radius:4px;color:var(--txt);font-size:11px;padding:5px 6px;outline:none}
+.rs-sens input:focus,.rs-sens select:focus{border-color:var(--cyan)}
+.rs-sens input[type=number]{text-align:right}
+.rs-sens .del{background:none;border:none;color:#7891a9;cursor:pointer;font-size:15px;line-height:1;padding:0 5px}
+.rs-sens .del:hover{color:var(--red)}
+.rs-sens-wrap{overflow:auto;max-height:240px;border:1px solid #173857;border-radius:6px;margin-bottom:8px}
+/* 左侧列表项 */
+.sy-tree-n{display:flex;align-items:center;gap:7px;padding:7px 8px;border-radius:6px;cursor:pointer;font-size:12px;color:var(--txt);margin-bottom:2px}
+.sy-tree-n:hover{background:#0d2a48}.sy-tree-n.on{background:#0e3b58;color:var(--cyan);font-weight:600}
+.sy-tree-n .sy-ic{width:15px;text-align:center;color:var(--dim);font-size:12px}
+.sy-tree-c{padding:5px 8px 5px 30px;font-size:11.5px;color:var(--sub);cursor:pointer;border-radius:5px;margin-bottom:1px}
+.sy-tree-c:hover{background:#0d2a48;color:var(--txt)}.sy-tree-c.on{color:var(--cyan);background:#0a2f48}
+.sy-perm-n{padding-left:8px;border-left:1px solid #173857}
+.rs-item{background:#0b1e35;border:1px solid var(--line);border-radius:7px;padding:8px 10px;margin-bottom:6px;cursor:pointer;transition:.14s}
+.rs-item:hover{border-color:#24507a;background:#0d2743}
+.rs-item.on{border-color:#2f6b9e;background:#0e2c46;box-shadow:inset 2px 0 0 var(--cyan)}
+.rs-item-h{display:flex;align-items:center;gap:7px}
+.rs-item-h b{font-size:12px;color:var(--txt);font-weight:600;flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.rs-item-del{display:none;flex:none;width:18px;height:18px;line-height:16px;text-align:center;border:1px solid transparent;background:transparent;color:var(--dim);border-radius:4px;cursor:pointer;font-size:14px}
+.rs-item:hover .rs-item-del{display:block}
+.rs-item-del:hover{border-color:#e0574c;color:#e0574c;background:#2a1113}
+.rs-item-sub{font-size:10px;color:var(--dim);margin-top:3px;display:flex;gap:8px;flex-wrap:wrap}
+.rs-dot{width:8px;height:8px;border-radius:50%;display:inline-block;flex:0 0 auto}
+.rs-off{color:var(--dim);text-decoration:line-through}
+.rs-toolbar{display:flex;gap:6px;margin-bottom:9px;flex-wrap:wrap}
+.rs-toolbar input{flex:1;min-width:100px;background:#061225;border:1px solid #22456b;border-radius:5px;color:var(--txt);font-size:12px;padding:6px 9px;outline:none}
+.rs-toolbar input:focus{border-color:var(--cyan)}
+.rs-tabs{display:flex;gap:4px;margin-bottom:10px;border-bottom:1px solid var(--line)}
+.rs-tab{padding:7px 12px;font-size:11.5px;color:var(--dim);cursor:pointer;border-bottom:2px solid transparent;user-select:none}
+.rs-tab.active{color:var(--cyan);border-bottom-color:var(--cyan);font-weight:600}
+@media(max-width:1200px){.rs-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+/* 卫星跟踪：卫星列表撑满左栏剩余高度（原来固定 300px，下面留一大块空白） */
+#content.fill{display:flex;flex-direction:column;overflow:hidden}
+#content.fill>.page-head,#content.fill>.card:not(.grow){flex:0 0 auto}
+#content.fill>.card.grow{flex:1;display:flex;flex-direction:column;min-height:0;margin-bottom:0}
+#content.fill #trSatList{flex:1;max-height:none;min-height:110px;padding-bottom:6px}
